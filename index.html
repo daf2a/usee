@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; media-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src https://www.youtube-nocookie.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; media-src 'self'">
 <meta name="robots" content="noindex,nofollow">
 <title>USEE</title>
 <style>:root{
@@ -70,7 +70,8 @@ header{height:58px}
 #canvas figure>a{min-height:0;flex:1;display:flex;align-items:center;justify-content:center}
 #canvas img{max-height:100%;max-width:100%;object-fit:contain;display:block;min-width:0;border-radius:3px;box-shadow:0 1px 5px #0c282b15}
 figure a:has(img){cursor:zoom-in}
-#canvas video{height:100%;width:100%;min-height:0;flex:1;object-fit:contain;background:#141919;border-radius:6px}
+#canvas iframe{border:0}
+#canvas iframe,#canvas video{height:100%;width:100%;min-height:0;flex:1;object-fit:contain;background:#141919;border-radius:6px}
 #canvas figcaption{font-weight:600;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:13px}
 #canvas figcaption a{padding:0;border:0;background:transparent;min-height:30px;height:30px}
 footer{padding:0 var(--gutter);border-top:1px solid var(--line);min-height:60px;gap:32px;padding-right:max(34px,var(--gutter))}
@@ -333,7 +334,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 <p>7–8 November 2026, 12.00–16.00. Beon3 memakai satu kamera. Foodwave dan MOOI memakai dua kamera dengan ID gabungan dari analisis asli.</p>
 <p><b>Foot traffic</b> menghitung satu ID sekali per sel selama rentang pilihan. ID yang terputus dapat mewakili orang yang sama. <b>Time spent</b> menjumlahkan detik teramati. Skala warna sama untuk lokasi, metrik, dan durasi yang sama. Warna menggunakan akar kuadrat dan dibatasi pada angka maksimum legenda.</p>
 <p>Area putih bisa berada di luar jangkauan kamera. Titik yang tepat di batas kalibrasi dikeluarkan. Resolusi posisi bergantung pada kalibrasi, terutama di Foodwave.</p>
-<p>Jalur menggabungkan segmen beberapa track. Setiap transisi didukung minimal dua ID. Gerak dan jeda merupakan simulasi kolektif. Rekaman kamera hanya tersedia di versi lokal.</p>
+<p>Jalur menggabungkan segmen beberapa track. Setiap transisi didukung minimal dua ID. Gerak dan jeda merupakan simulasi kolektif. Video gabungan diputar melalui YouTube dengan urutan kamera asli.</p>
 <a href="00-overview/analysis-summary.csv" download>Ringkasan CSV</a><a href="00-overview/routes.csv" download>Rute CSV</a>
 </form></dialog>
 <dialog id="zoom" aria-label="Pratinjau gambar"><div class="zoomBar">
@@ -378,21 +379,24 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 <p>Peta memakai grid dan penghalusan yang sama dengan galeri. Sel dengan kurang dari dua ID setelah penghalusan pada salah satu hari ditandai abu-abu. Batas warna memakai persentil ke-99 dari besar selisih. Peta relatif membagi setiap sel dengan total hari itu sebelum menghitung beda dalam poin persentase.</p>
 <p>Tumpang tindih distribusi adalah jumlah nilai terkecil antara dua proporsi per sel. Area teratas memakai 10% nilai tertinggi pada wilayah yang cukup teramati. Irisan dibagi gabungan kedua area. Pergeseran pusat tertimbang bernilai positif ke kanan dan ke bawah. Perubahan kecil terhadap galat kalibrasi perlu ditafsirkan dengan hati-hati.</p><div class="links"><a href="04-laporan/mooi/anotasi.json" download>Anotasi</a><a href="04-laporan/mooi/day-1/audit.json" download>Audit Sabtu</a><a href="04-laporan/mooi/day-2/audit.json" download>Audit Minggu</a></div></section></template>
 <script>const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)]
+const youtube={"beon3": ["exasQ9Gp8_I", "hWgY5PxWqNg"], "foodwave": ["KOtPx5uUJo4", "zjrGpYtk4og"], "mooi": ["IaXf5snIYPQ", "7qS3cak8hTg"]}
 const views=[
 [['Foot traffic','foot-traffic'],['Time spent','time-spent']],
 [['Foot traffic · 15 menit','traffic-dynamic'],['Foot traffic · Kumulatif','traffic-cumulative'],['Time spent · 15 menit','time-spent-dynamic'],['Time spent · Kumulatif','time-spent-cumulative']],
-[['Jalur dominan','summary/dominant-paths.webp'],['Jaringan pergerakan','summary/movement-network.webp'],['Rute pergerakan','summary/individual-routes.webp'],['Video · Jalur dominan','videos/v1-dominant-routes.mp4'],['Video · Per rute','videos/v2-route-exploration.mp4'],['Video · Arus pergerakan','videos/v3-movement-flow.mp4'],['Video · Gerak dan jeda','videos/v4-spatial-interaction.mp4']]]
+[['Jalur dominan','summary/dominant-paths.webp'],['Jaringan pergerakan','summary/movement-network.webp'],['Rute pergerakan','summary/individual-routes.webp'],['Video · Jalur dominan','videos/v1-dominant-routes.mp4'],['Video · Per rute','videos/v2-route-exploration.mp4'],['Video · Arus pergerakan','videos/v3-movement-flow.mp4'],['Video · Gerak dan jeda','videos/v4-spatial-interaction.mp4']],
+[['Video gabungan','youtube']]]
 let site='beon3',day=1,tab=0,compare=false,a=0,b=16,choice=[0,0,0,0]
 const time=i=>(12+Math.floor(i/4))+':'+String(i%4*15).padStart(2,'0')
 function path(d){
  const root='./'+site+'/day-'+d+'/',key=views[tab][choice[tab]][1]
  if(tab===0)return root+'01-heatmap/'+key+'/'+String(15*(b-a)).padStart(3,'0')+'-min/'+site+'_day'+d+'_'+key+'_'+(time(a)+'-'+time(b)).replaceAll(':','')+'.webp'
  if(tab===1)return root+'01-heatmap/videos/'+key+'.mp4'
- return root+'02-path-simulation/'+key
+ if(tab===3&&youtube)return 'https://www.youtube-nocookie.com/embed/'+youtube[site][d-1]
+ return root+(tab===2?'02-path-simulation/':'')+key
 }
 const sites={beon3:'Beon3',foodwave:'Foodwave',mooi:'MOOI'}
 const pages={home:'Ringkasan',gallery:'Galeri',report:'Laporan'}
-const media=[['heatmap','Heatmap','Map'],['video','Video heatmap','Film'],['jalur','Jalur','Route']]
+const media=[['heatmap','Heatmap','Map'],['video','Video heatmap','Film'],['jalur','Jalur','Route'],['gabungan','Video gabungan','Video']]
 const glyphs={utama:'ChartNoAxesColumn',beon3:'MapPin',foodwave:'MapPin',mooi:'MapPin',banding:'GitCompareArrows',waktu:'Activity',zona:'MapPinned',gerak:'Footprints',durasi:'Timer',kuadran:'ChartScatter',koridor:'TrafficCone',arus:'Waypoints',tenant:'Store',duduk:'Armchair',beda:'GitCompareArrows',metode:'BookOpen'}
 const icon=name=>'<svg aria-hidden="true"><use href="#i'+name+'"/></svg>'
 const shell=$('#shell'),reader=$('#reader'),article=$('article'),canvas=$('#canvas'),small=matchMedia('(max-width:890px)')
@@ -626,7 +630,8 @@ function render(){
  $('footer').hidden=tab!==0;controls()
  canvas.classList.toggle('compare',compare)
  stopVideos(canvas,true);canvas.replaceChildren()
- $('#save').href=path(day);$('#save').hidden=compare
+ const embedded=tab===3&&youtube
+ $('#save').href=path(day);$('#save').hidden=compare||!!embedded
  for(const d of compare?[1,2]:[day]){
   const src=path(d),fig=document.createElement('figure')
   const title=sites[site]+' · '+(6+d)+' Nov · '+views[tab][choice[tab]][0]
@@ -635,9 +640,18 @@ function render(){
    cap.textContent=(d===1?'Sabtu, 7':'Minggu, 8')+' November'
    const link=$('#save').cloneNode(true);link.removeAttribute('id');link.hidden=false;link.href=src
    link.className='square';link.innerHTML=icon('Download');link.title='Unduh '+title;link.setAttribute('aria-label',link.title)
-   cap.append(link);fig.append(cap)
+   if(!embedded)cap.append(link)
+   fig.append(cap)
   }
-  if(src.endsWith('.webp')){
+  if(embedded){
+   const player=document.createElement('iframe')
+   player.title=title
+   player.allowFullscreen=true
+   player.allow='encrypted-media; picture-in-picture'
+   player.referrerPolicy='strict-origin-when-cross-origin'
+   player.src=src
+   fig.append(player)
+  }else if(src.endsWith('.webp')){
    const link=document.createElement('a'),img=new Image()
    link.href=src;img.src=src;img.alt=title
    link.onclick=e=>{if(!e.metaKey&&!e.ctrlKey){e.preventDefault();openZoom(img)}}
