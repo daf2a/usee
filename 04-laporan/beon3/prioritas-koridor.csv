@@ -1,0 +1,11 @@
+hari,zona,nama,interval_layak,sinyal,waktu,median_laju
+2,Z1,Lorong timur,16,4,"12:00–12:15, 12:15–12:30, 12:45–13:00, 13:30–13:45",0.40919
+1,Z2,Lorong kios utara,16,2,"14:15–14:30, 14:30–14:45",0.21763
+1,Z3,Lorong barat,16,2,"12:00–12:15, 12:15–12:30",0.26848
+2,Z2,Lorong kios utara,16,1,15:45–16:00,0.21738
+2,Z3,Lorong barat,16,1,15:30–15:45,0.26256
+2,Z5,Akses selatan,16,1,14:45–15:00,0.22837
+1,Z1,Lorong timur,16,0,,
+1,Z4,Lorong tengah,16,0,,
+1,Z5,Akses selatan,16,0,,
+2,Z4,Lorong tengah,16,0,,

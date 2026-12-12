@@ -1,0 +1,4 @@
+metrik,overlap_distribusi_pct,jaccard_hotspot_pct,geser_x_m,geser_y_m,jaccard_rute_pct
+lintasan,89.90742,72.76995,-0.58773,0.06075,
+durasi,76.22247,34.30657,-0.58119,-0.13724,
+sisi_graf,77.88962,,,,16.71388

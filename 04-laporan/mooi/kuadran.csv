@@ -1,0 +1,9 @@
+hari,kategori,zona,median_episode_m2,median_s
+1,Sering dan lama,"Z4, Z7, Z9",50.81644,2.99934
+1,Sering dan singkat,"Z2, Z3, Z8",50.81644,2.99934
+1,Jarang dan lama,"Z1, Z6, Z10, Z12",50.81644,2.99934
+1,Jarang dan singkat,"Z5, Z11",50.81644,2.99934
+2,Sering dan lama,"Z4, Z7, Z9",76.89760,2.89921
+2,Sering dan singkat,"Z2, Z3, Z8",76.89760,2.89921
+2,Jarang dan lama,"Z1, Z6, Z12",76.89760,2.89921
+2,Jarang dan singkat,"Z5, Z10, Z11",76.89760,2.89921
