@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src https://www.youtube-nocookie.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; media-src 'self'">
 <meta name="robots" content="noindex,nofollow">
-<title>USEE</title>
+<title>Usee Report</title>
 <style>:root{
  --ink:#18292b;--dim:#57696c;--quiet:#65787b;--line:#dde4e3;--accent:#006f65;--tint:#e3f2ef;--hover:#edf2f1;
  --rail:232px;--gutter:clamp(18px,2.3vw,40px);
@@ -218,6 +218,9 @@ body.focus #rail,body.focus header{display:none}
 .risk3,.intervals tr:hover .risk3{background:#b53954}
 @media(max-width:830px){.zoneKey{grid-template-columns:1fr;gap:12px}.zoneKey figure{width:min(100%,420px);margin:auto}}
 @media print{.gridScroll{overflow:visible;break-inside:avoid}.intervals th,.intervals th:first-child{min-width:0;font-size:7pt}.intervals,.riskKey{print-color-adjust:exact;-webkit-print-color-adjust:exact}.zoneKey{grid-template-columns:1fr 1fr}.zoneKey li{font-size:8pt}}
+#rail .railFoot{display:flex;gap:4px}
+#rail .railFoot button:not(.square){justify-content:center;min-height:34px;padding:0 6px;font-size:13px}
+#rail .railFoot button[aria-pressed=true]{background:var(--tint);color:var(--accent);font-weight:600}
 </style>
 </head>
 <body>
@@ -285,7 +288,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 <symbol viewBox="0 0 24 24" id="iPanelsTopLeft"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></symbol></svg>
 <div id="shell">
 <aside id="rail" aria-label="Navigasi">
-<div class="brand"><span>USEE</span>
+<div class="brand"><span>Usee Report</span>
 <button class="square" id="panel" aria-label="Lipat sidebar" title="Lipat sidebar" aria-controls="rail"><svg aria-hidden="true"><use href="#iPanelLeft"/></svg></button>
 </div>
 <nav id="pages" aria-label="Halaman utama">
@@ -296,7 +299,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 <div class="divider"></div>
 <div class="railLabel" id="context"></div>
 <nav id="topics" aria-label="Bagian"></nav>
-<div class="railFoot"><button id="help"><svg aria-hidden="true"><use href="#iCircleHelp"/></svg>Metode dan data</button></div>
+<div class="railFoot" role="group" aria-label="Bahasa"><button data-lang="en" lang="en">English</button><button data-lang="id" lang="id">Indonesia</button></div>
 </aside>
 <button id="shade" aria-label="Tutup menu" tabindex="-1"></button>
 <div id="workspace">
@@ -329,14 +332,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 <button id="top" class="square" title="Ke atas" aria-label="Ke atas" hidden><svg aria-hidden="true"><use href="#iArrowUp"/></svg></button>
 </div>
 </div>
-<dialog id="details" aria-labelledby="method-title"><form method="dialog">
-<button class="square" aria-label="Tutup"><svg aria-hidden="true"><use href="#iX"/></svg></button><h2 id="method-title">Metode dan data</h2>
-<p>7–8 November 2026, 12.00–16.00. Beon3 memakai satu kamera. Foodwave dan MOOI memakai dua kamera dengan ID gabungan dari analisis asli.</p>
-<p><b>Foot traffic</b> menghitung satu ID sekali per sel selama rentang pilihan. ID yang terputus dapat mewakili orang yang sama. <b>Time spent</b> menjumlahkan detik teramati. Skala warna sama untuk lokasi, metrik, dan durasi yang sama. Warna menggunakan akar kuadrat dan dibatasi pada angka maksimum legenda.</p>
-<p>Area putih bisa berada di luar jangkauan kamera. Titik yang tepat di batas kalibrasi dikeluarkan. Resolusi posisi bergantung pada kalibrasi, terutama di Foodwave.</p>
-<p>Jalur menggabungkan segmen beberapa track. Setiap transisi didukung minimal dua ID. Gerak dan jeda merupakan simulasi kolektif. Video gabungan diputar melalui YouTube dengan urutan kamera asli.</p>
-<a href="00-overview/analysis-summary.csv" download>Ringkasan CSV</a><a href="00-overview/routes.csv" download>Rute CSV</a>
-</form></dialog>
+
 <dialog id="zoom" aria-label="Pratinjau gambar"><div class="zoomBar">
 <button class="square" id="minus" aria-label="Perkecil"><svg aria-hidden="true"><use href="#iZoomOut"/></svg></button>
 <button id="fit" title="Sesuaikan ke layar">100%</button>
@@ -379,6 +375,408 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 <p>Peta memakai grid dan penghalusan yang sama dengan galeri. Sel dengan kurang dari dua ID setelah penghalusan pada salah satu hari ditandai abu-abu. Batas warna memakai persentil ke-99 dari besar selisih. Peta relatif membagi setiap sel dengan total hari itu sebelum menghitung beda dalam poin persentase.</p>
 <p>Tumpang tindih distribusi adalah jumlah nilai terkecil antara dua proporsi per sel. Area teratas memakai 10% nilai tertinggi pada wilayah yang cukup teramati. Irisan dibagi gabungan kedua area. Pergeseran pusat tertimbang bernilai positif ke kanan dan ke bawah. Perubahan kecil terhadap galat kalibrasi perlu ditafsirkan dengan hati-hati.</p><div class="links"><a href="04-laporan/mooi/anotasi.json" download>Anotasi</a><a href="04-laporan/mooi/day-1/audit.json" download>Audit Sabtu</a><a href="04-laporan/mooi/day-2/audit.json" download>Audit Minggu</a></div></section></template>
 <script>const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)]
+const english={
+  "Navigasi": "Navigation",
+  "Lipat sidebar": "Collapse sidebar",
+  "Halaman utama": "Main pages",
+  "Ringkasan": "Overview",
+  "Galeri": "Gallery",
+  "Laporan": "Report",
+  "Bagian": "Sections",
+  "Tutup menu": "Close menu",
+  "Buka menu": "Open menu",
+  "Lokasi": "Location",
+  "Semua lokasi": "All locations",
+  "Tanggal": "Date",
+  "7 Nov": "7 Nov",
+  "Bandingkan kedua hari": "Compare both days",
+  "Bandingkan": "Compare",
+  "7–8 Nov 2026": "7–8 Nov 2026",
+  "Cetak laporan": "Print report",
+  "Cetak": "Print",
+  "Perluas tampilan": "Expand view",
+  "Unduh file": "Download file",
+  "Unduh": "Download",
+  "Waktu heatmap": "Heatmap time range",
+  "Mulai": "Start",
+  "Selesai": "End",
+  "Ke atas": "Back to top",
+  "Tutup": "Close",
+  "Ringkasan CSV": "Summary CSV",
+  "Rute CSV": "Routes CSV",
+  "Pratinjau gambar": "Image preview",
+  "Perkecil": "Zoom out",
+  "Sesuaikan ke layar": "Fit to screen",
+  "Perbesar": "Zoom in",
+  "Unduh gambar": "Download image",
+  "Perbandingan": "Comparison",
+  "Pola penggunaan ruang": "How people use the space",
+  "Ciputra World · 7–8 November 2026 · 12.00–16.00": "Ciputra World · 7–8 November 2026 · 12:00–16:00",
+  "Minggu lebih ramai di ketiga lokasi selama empat jam pengamatan. Kenaikan relatif terbesar terjadi di Foodwave. Di MOOI, kenaikan saat makan siang berbalik menjadi penurunan menjelang sore.": "All three sites were busier on Sunday. Foodwave had the largest relative increase. At MOOI, the lunchtime increase gave way to lower activity than Saturday by late afternoon.",
+  "Sabtu": "Saturday",
+  "Minggu": "Sunday",
+  "Perubahan": "Change",
+  "Puncak Sabtu": "Saturday peak",
+  "Puncak Minggu": "Sunday peak",
+  "Angka menunjukkan rata-rata track aktif secara bersamaan. Bandingkan hari pada lokasi yang sama. Jumlah kamera, luas cakupan, dan kualitas kalibrasi berbeda antarlokasi.": "Values show the average number of tracks visible at the same time. Compare days within each site. Camera count, coverage and calibration quality vary by location.",
+  "Aktivitas 15 menit": "15-minute activity",
+  "Audit sumber": "Source audit",
+  "Sabtu pukul 15.00–16.00 rata-rata tersisa 16,2 track aktif. Minggu pada jam yang sama angkanya 22,3, naik 37,1%. Pada pukul 14.00–15.00 justru terjadi penurunan dari 24,1 ke 21,1.": "Between 15:00 and 16:00, active tracks averaged 16.2 on Saturday and 22.3 on Sunday, up 37.1%. In the previous hour the average fell from 24.1 to 21.1.",
+  "Grafik menunjukkan rata-rata jejak yang terlihat bersamaan setiap 15 menit, pukul 12.00–16.00 pada 7 dan 8 November 2026.": "The chart shows the mean number of tracks visible at the same time in each 15-minute interval from 12:00 to 16:00 on 7 and 8 November 2026.",
+  "Aktivitas Beon3": "Beon3 activity",
+  "Area meja timur menampung sekitar 39–41% waktu dalam zona pada kedua hari. Di sekitar meja M05, jeda teramati pada 79,7% waktu Sabtu dan 91,4% waktu Minggu.": "The east tables accounted for about 39–41% of time in the marked zones on both days. Stops near M05 covered 79.7% of Saturday and 91.4% of Sunday.",
+  "Denah zona Beon3": "Beon3 zone map",
+  "Zona · Beon3": "Zones · Beon3",
+  "Lorong timur": "East aisle",
+  "Lorong kios utara": "North stall aisle",
+  "Lorong barat": "West aisle",
+  "Lorong tengah": "Central aisle",
+  "Akses selatan": "South access",
+  "Meja barat": "West tables",
+  "Meja tengah": "Central tables",
+  "Meja timur": "East tables",
+  "Beon3 · Sabtu, 7 November · Angka pada denah menunjukkan nomor meja": "Beon3 · Saturday, 7 November · Numbers identify tables",
+  "Persentase waktu dengan jeda per meja": "Share of time with stops by table",
+  "Prioritas observasi": "What to check",
+  "Pada Minggu pukul 12.00–12.30, Lorong timur (Z1) padat dan gerak melambat selama dua interval berturut-turut.": "On Sunday, the east aisle (Z1) was crowded and slow for two consecutive intervals from 12:00 to 12:30.",
+  "Laporan Beon3": "Beon3 report",
+  "Kenaikan rata-rata 23,5% antara dua hari merupakan yang terbesar di tiga lokasi. Pada Minggu pukul 15.00–16.00, aktivitas masih sekitar 87% dari jam puncak.": "Average activity rose by 23.5%, the largest increase across all three sites. On Sunday, activity from 15:00 to 16:00 was still around 87% of the peak hour.",
+  "Aktivitas Foodwave": "Foodwave activity",
+  "Tengah utara menyumbang 44–45% waktu dalam zona. Karena area ini luas, satu track yang berhenti di bagian mana pun sudah membuat zona tercatat aktif.": "The north centre accounted for 44–45% of time in the marked zones. A single stop anywhere in this large area counts as activity.",
+  "Denah zona Foodwave": "Foodwave zone map",
+  "Zona · Foodwave": "Zones · Foodwave",
+  "Lorong utara": "North aisle",
+  "Lorong selatan": "South aisle",
+  "Tengah utara": "North centre",
+  "Tengah selatan": "South centre",
+  "Tengah timur": "East centre",
+  "Tengah barat": "West centre",
+  "Tinjau Lorong barat (Z2) pada Minggu pukul 12.15–12.45. Cocokkan waktu analisis dengan jam masing-masing kamera Foodwave.": "Review the west aisle (Z2) on Sunday from 12:15 to 12:45. Match the analysis timeline to the clock on each Foodwave camera.",
+  "Laporan Foodwave": "Foodwave report",
+  "Pada Minggu, rata-rata track aktif turun dari 50,2 pada pukul 13.00–14.00 menjadi 27,0 pada pukul 15.00–16.00. Pada jam terakhir, jumlahnya bahkan lebih rendah daripada Sabtu.": "On Sunday, average active tracks fell from 50.2 at 13:00–14:00 to 27.0 at 15:00–16:00. The final hour was quieter than Saturday.",
+  "Aktivitas MOOI": "MOOI activity",
+  "Coworking menyumbang 30,0% waktu dalam zona pada Sabtu dan 27,1% pada Minggu. Sebagian besar waktu pengamatan memiliki setidaknya satu jeda di area ini.": "Coworking accounted for 29.9% of time in the marked zones on Saturday and 27.1% on Sunday. At least one stop was visible for most of the observation period.",
+  "Denah zona MOOI": "MOOI zone map",
+  "Zona · MOOI": "Zones · MOOI",
+  "Akses timur": "East access",
+  "Akses barat": "West access",
+  "Coworking": "Coworking",
+  "Booth barat": "West booths",
+  "Komunal barat": "West communal",
+  "Komunal timur": "East communal",
+  "Sudut timur": "East corner",
+  "Casual": "Casual",
+  "Sofa selatan": "South sofas",
+  "Gerak di Akses timur (Z1) melambat pada Minggu pukul 12.45–13.15. Di Lorong barat (Z4), perlambatan terjadi pada Sabtu pukul 15.15–16.00.": "Movement slowed at the east access (Z1) on Sunday from 12:45 to 13:15. The west aisle (Z4) slowed on Saturday from 15:15 to 16:00.",
+  "Laporan MOOI": "MOOI report",
+  "Konsistensi": "Consistency",
+  "Ruang yang tetap aktif": "Areas that stayed busy",
+  "Area yang paling sering dilewati lebih konsisten daripada area dengan akumulasi waktu tertinggi. Perbedaannya paling besar di MOOI. Periksa perubahan lokasi jeda sekaligus arus yang menghubungkan kedua sisi area komunal.": "The busiest paths were more consistent than the places with the most accumulated time. MOOI showed the largest gap. Review where people stopped and how traffic connected the two sides of the communal area.",
+  "Irisan area lintasan": "Traffic overlap",
+  "Irisan area waktu": "Time overlap",
+  "Kemiripan arus": "Flow similarity",
+  "Irisan area dihitung terhadap gabungan sel yang masuk 10% teratas pada minimal satu hari, di wilayah teramati bersama. Kemiripan arus membandingkan porsi lintasan yang lewat di setiap segmen dengan arah yang sama.": "Overlap compares cells in the top 10% on both days with all cells in that group on either day, within shared coverage. Flow similarity compares the share of tracks on each segment in the same direction.",
+  "Batas keputusan": "Limits of the findings",
+  "Dua hari observasi belum cukup untuk menggeneralisasi seluruh akhir pekan. Sebelum mengubah tata letak, cek ulang interval yang ditandai pada CCTV, batas blok kios dan posisi meja. Aktivitas dekat meja tidak mengukur jumlah kursi terisi. Paparan kios tidak menunjukkan pembelian.": "Two days cannot establish a typical weekend pattern. Before changing the layout, check the flagged footage, stall boundaries and table positions. Stops near tables do not measure seat occupancy. Exposure does not measure purchases.",
+  "Aktivitas": "Activity",
+  "7–8 November 2026 · 12.00–16.00 · 1 kamera": "7–8 November 2026 · 12:00–16:00 · 1 camera",
+  "Cakupan kamera": "Camera coverage",
+  "Kamera 1 mencakup sekitar 148 m², dari area meja hingga lorong di depan kios.": "Camera 1 covers about 148 m², from the tables to the aisle in front of the stalls.",
+  "Perkiraan area lantai yang terlihat oleh kamera di Beon3": "Estimated camera coverage at Beon3",
+  "Batas warna mengikuti perkiraan bidang lantai pada rekaman yang dipetakan ke denah lewat titik kalibrasi. Furnitur dan orang yang lewat bisa menghalangi deteksi di dalamnya.": "The shaded areas show visible floor boundaries projected onto the plan using calibration points. Furniture and people can obstruct detection within these boundaries.",
+  "Aktivitas per 15 menit": "Activity by 15-minute interval",
+  "Track adalah jejak pergerakan yang terekam kamera. Grafik menunjukkan rata-rata jejak yang terlihat bersamaan tiap 15 menit. Satu orang bisa menghasilkan beberapa jejak.": "A track is a path recorded by a camera. The chart shows how many tracks were visible at once, averaged over each 15-minute interval. One person can generate multiple tracks.",
+  "Kurva aktivitas dua hari": "Activity over two days",
+  "Hari": "Day",
+  "Rerata": "Average",
+  "Puncak 15 menit": "Peak 15 minutes",
+  "Nilai puncak": "Peak value",
+  "Terendah": "Lowest interval",
+  "Jam akhir vs. puncak¹": "Final vs peak hour¹",
+  "Sabtu, 7 November": "Saturday, 7 November",
+  "Minggu, 8 November": "Sunday, 8 November",
+  "¹ Perubahan rata-rata pukul 15.00–16.00 terhadap jam penuh tersibuk. Waktu pada grafik menandai awal interval.": "¹ Change in the 15:00–16:00 average relative to the busiest full hour. Chart times mark the start of each interval.",
+  "Jam": "Hour",
+  "Semua interval 15 menit": "All 15-minute intervals",
+  "Waktu": "Time",
+  "Waktu · 7 Nov": "Time · 7 Nov",
+  "Distribusi ruang": "Spatial distribution",
+  "Bagian ruang yang paling aktif": "Where activity concentrates",
+  "Area meja timur menampung sekitar 39–41% waktu dalam zona pada kedua hari.": "The east tables accounted for about 39–41% of time in the marked zones on both days.",
+  "Hijau menandai jalur lewat, ungu menandai area duduk. Persentase menghitung bagian waktu di setiap zona dari total waktu di dalam garis.": "Green marks walkways and purple marks seating areas. Each percentage is the zone’s share of total time within the marked boundaries.",
+  "Porsi waktu per zona": "Time by zone",
+  "Zona": "Zone",
+  "Nama": "Name",
+  "Luas m²": "Area (m²)",
+  "Selisih (poin %)": "Change (pp)",
+  "Zona mencakup 73,5% dan 74,7% waktu pengamatan yang valid pada Sabtu dan Minggu.": "Zones accounted for 73.5% of valid tracked time on Saturday and 74.7% on Sunday.",
+  "Zona · 7 Nov": "Zone · 7 Nov",
+  "Gerak dan jeda": "Movement and stops",
+  "Melintas, melambat, atau menetap": "Passing through, slowing down or staying",
+  "Grafik membagi waktu pengamatan tiap 15 menit menurut jenis gerak. Tabel merangkum pukul 12.00–16.00 setiap hari.": "The charts break down tracked time by movement state every 15 minutes. The table summarises 12:00–16:00 on each day.",
+  "Melintas berarti bergerak minimal 0,65 m/s. Gerak di bawah itu tergolong lambat, kecuali jika kecepatannya di bawah 0,2 m/s selama minimal 3 detik. Itu disebut jeda singkat, atau menetap jika mencapai 30 detik.": "Passing means moving at 0.65 m/s or faster. Slower movement counts as slow until speed stays below 0.2 m/s for at least three seconds. This counts as a short stop, or stationary at 30 seconds.",
+  "Komposisi gerak Sabtu, 7 November": "Movement states on Saturday, 7 November",
+  "Komposisi gerak Minggu, 8 November": "Movement states on Sunday, 8 November",
+  "Melintas": "Passing",
+  "Lambat": "Slow",
+  "Jeda singkat": "Short stop",
+  "Menetap": "Stationary",
+  "Gerak yang paling lama teramati": "Dominant movement state",
+  "Warna menunjukkan jenis gerak dengan durasi terpanjang di setiap titik. Video merangkum empat jam dalam 30 detik. Tiap cuplikan memakai data hingga 15 menit terakhir.": "Each colour represents the state observed for the longest time at that point. The video condenses four hours into 30 seconds, with each frame covering up to the previous 15 minutes.",
+  "Perilaku dominan Sabtu, 7 November": "Dominant movement on Saturday, 7 November",
+  "Perilaku dominan Minggu, 8 November": "Dominant movement on Sunday, 8 November",
+  "Durasi": "Duration",
+  "Berapa lama aktivitas teramati?": "How long does activity last?",
+  "Satu episode adalah waktu satu jejak terlihat terus-menerus di satu zona. Hitungan berhenti saat jejak terputus atau keluar zona. Lama kunjungan sebenarnya bisa lebih panjang.": "An episode lasts as long as a track remains visible in one zone. It ends when the track breaks or leaves the zone. The actual visit may be longer.",
+  "Distribusi durasi per episode": "Episode duration distribution",
+  "Episode": "Episodes",
+  "Median": "Median",
+  "Terpotong": "Incomplete",
+  "Median lengkap": "Median, complete episodes",
+  "3,0 dtk": "3.0 s",
+  "Median adalah nilai tengah. P90 adalah batas durasi yang mencakup 90% episode. Jika awal atau akhir episode tidak terlihat, episode itu terpotong dan tidak masuk median lengkap.": "The median is the middle value. P90 covers 90% of episodes. Episodes missing their start or end are excluded from the complete-episode median.",
+  "Durasi per zona dalam detik": "Duration by zone in seconds",
+  "Median Sabtu": "Saturday median",
+  "Median Minggu": "Sunday median",
+  "P90 Sabtu": "Saturday P90",
+  "P90 Minggu": "Sunday P90",
+  "File CSV juga merinci durasi menurut jam mulai episode.": "The CSV also breaks down duration by the hour each episode began.",
+  "Durasi · 7 Nov": "Duration · 7 Nov",
+  "Kuadran": "Quadrants",
+  "Frekuensi lintasan dan durasi": "Frequency and duration",
+  "Makin ke kanan, makin sering jejak muncul per m². Makin ke atas, makin lama median durasi per episode. Lingkaran besar berarti total waktu yang teramati lebih panjang.": "Moving right means more episodes per m². Moving up means a longer median episode. Larger circles indicate more total time.",
+  "Garis putus-putus membagi zona menurut nilai tengah hari itu. Satu episode berlangsung selama jejak terlihat tanpa putus di satu zona.": "Dashed lines mark the daily medians. Each episode covers one continuous track within a zone.",
+  "Frekuensi dan durasi Sabtu, 7 November": "Frequency and duration on Saturday, 7 November",
+  "Frekuensi dan durasi Minggu, 8 November": "Frequency and duration on Sunday, 8 November",
+  "Karakteristik": "Pattern",
+  "Sering dan lama": "Frequent and long",
+  "Sering dan singkat": "Frequent and short",
+  "Jarang dan lama": "Infrequent and long",
+  "Jarang dan singkat": "Infrequent and short",
+  "Nilai tepat pada median masuk sisi tinggi. Zona dengan observasi terbatas dapat tampak jarang karena cakupan kamera.": "Values equal to the median count as high. Limited camera coverage may make activity appear infrequent.",
+  "Kuadran CSV": "Quadrants CSV",
+  "Koridor": "Aisles",
+  "Di mana gerak melambat?": "Where does movement slow down?",
+  "Koridor · Beon3": "Aisles · Beon3",
+  "Kondisi tiap 15 menit": "Conditions by 15-minute interval",
+  "Jam di atas kotak menandai awal interval. Kotak merah bertitik menandai koridor yang padat, geraknya lambat dan banyak jeda dibanding kondisi koridor yang sama selama dua hari.": "Times above the cells mark the start of each interval. Red cells with dots identify high density, low speed and frequent stops relative to the same aisle over both days.",
+  "Biasa": "Typical",
+  "Padat": "Crowded",
+  "Perlu ditinjau": "Review",
+  "Data terbatas": "Limited data",
+  "Periksa rekaman untuk memastikan penyebabnya. Jeda di sekitar meja juga bisa terhitung.": "Check the footage to confirm the cause. Stops near tables may also count.",
+  "Waktu yang perlu ditinjau": "Intervals to review",
+  "Lorong timur (Z1) pada Minggu, 8 November memiliki 4 kotak merah dari 16 interval dengan data cukup. Laju di tabel adalah median kecepatan dari interval merah.": "The east aisle (Z1) had four red cells out of 16 valid intervals on Sunday, 8 November. Speed is the median for the flagged intervals.",
+  "Merah / valid": "Red / valid",
+  "Mulai (15 menit)": "Start (15 min)",
+  "Laju m/s": "Speed (m/s)",
+  "Kepadatan dan kecepatan": "Density and speed",
+  "Tiap titik mewakili satu koridor selama 15 menit. Makin ke kanan, makin padat. Makin ke bawah, makin lambat. Lingkaran merah menandai interval yang perlu ditinjau.": "Each dot represents one aisle over 15 minutes. Denser intervals are further right and slower ones are lower down. Red circles flag intervals for review.",
+  "Hubungan kepadatan dan kecepatan Sabtu, 7 November": "Density and speed on Saturday, 7 November",
+  "Hubungan kepadatan dan kecepatan Minggu, 8 November": "Density and speed on Sunday, 8 November",
+  "Peta menunjukkan kecepatan rata-rata saat bergerak. Video memperlihatkan perubahan kondisi koridor setiap 15 menit.": "The maps show average speed while moving. The videos show how aisle conditions change every 15 minutes.",
+  "Peta laju pergerakan Sabtu, 7 November": "Speed map on Saturday, 7 November",
+  "Peta laju pergerakan Minggu, 8 November": "Speed map on Sunday, 8 November",
+  "Koridor · 7 Nov": "Aisles · 7 Nov",
+  "Prioritas koridor CSV": "Aisle priorities CSV",
+  "Asal dan tujuan": "Origins and destinations",
+  "Perpindahan antarzona": "Movement between zones",
+  "Satu transisi terjadi saat satu jejak berpindah langsung dari satu zona ke zona lain tanpa terputus. Untuk ID jejak yang sama, arah yang sama dihitung sekali per 60 detik.": "A direct transition occurs when a continuous track moves between zones. Each track counts at most once per direction in 60 seconds.",
+  "Panah menunjukkan hingga 12 arah dengan minimal tiga perpindahan. Tabel memuat lima arah teratas. Persentase dihitung dari semua perpindahan yang berangkat dari zona asal.": "Arrows show up to 12 directions with at least three transitions. Tables list the top five. Percentages use all departures from the origin zone.",
+  "Arah teramati Sabtu, 7 November": "Observed directions on Saturday, 7 November",
+  "Arah teramati Minggu, 8 November": "Observed directions on Sunday, 8 November",
+  "Asal": "Origin",
+  "Tujuan": "Destination",
+  "Transisi": "Transitions",
+  "ID": "ID",
+  "% dari asal": "% from origin",
+  "Semua arah perpindahan": "All directions",
+  "Pita yang lebih lebar menunjukkan lebih banyak perpindahan. Pada matriks, baca dari baris asal ke kolom tujuan. Kotak kosong berarti tidak ada perpindahan yang memenuhi syarat.": "Wider bands indicate more transitions. Read the matrix from the origin row to the destination column. Empty cells indicate no qualifying transitions.",
+  "Diagram aliran Sabtu, 7 November": "Flow diagram for Saturday, 7 November",
+  "Diagram aliran Minggu, 8 November": "Flow diagram for Sunday, 8 November",
+  "Matriks asal dan tujuan Sabtu, 7 November": "Origin and destination matrix for Saturday, 7 November",
+  "Matriks asal dan tujuan Minggu, 8 November": "Origin and destination matrix for Sunday, 8 November",
+  "Transisi · 7 Nov": "Transitions · 7 Nov",
+  "Rute simulasi sebagai pembanding": "Simulated routes for comparison",
+  "Rute berikut dapat menggabungkan beberapa ID. Data ini dipisahkan dari hitungan perpindahan di atas.": "These routes can combine multiple track IDs. The transition counts above use only continuous tracks.",
+  "Jalur dominan": "Dominant routes",
+  "Depan kios": "Stall fronts",
+  "Paparan di depan kios": "Exposure at stall fronts",
+  "Satu episode terjadi saat jejak terlihat di depan kios minimal 1,5 detik. Paparan dihitung paling banyak sekali per jejak per blok dalam 60 detik. Angka ini hanya menunjukkan keberadaan di depan kios. Minat dan pembelian tidak dapat disimpulkan.": "An episode requires at least 1.5 seconds in front of a stall. Each track counts once per group in 60 seconds. Exposure shows presence only. It cannot establish interest or purchases.",
+  "Lokasi kelompok kios": "Stall group locations",
+  "Paparan kios per hari": "Daily stall exposure",
+  "Melambat berarti laju turun minimal 40% dari laju awal minimal 0,65 m/s. Mendekat berarti jarak ke kios berkurang minimal 0,5 m. Jeda berarti ada waktu berhenti selama episode.": "Slowing means a speed drop of at least 40% from 0.65 m/s or faster. Approaching means moving at least 0.5 m closer to the stall. A stop means the episode included time at rest.",
+  "Blok": "Group",
+  "Paparan": "Exposures",
+  "Melambat": "Slowed",
+  "Jeda": "Stopped",
+  "Mendekat": "Approached",
+  "Median dtk": "Median (s)",
+  "Puncak episode": "Peak interval",
+  "Persentase dan median memakai seluruh episode sebelum batas hitung 60 detik. Tanda — berarti kurang dari 30 episode. Nol paparan dapat menunjukkan area di luar cakupan.": "Percentages and medians use all episodes before the 60-second limit. A dash indicates fewer than 30 episodes. Zero exposures can indicate missing coverage.",
+  "Tenant · 7 Nov": "Stalls · 7 Nov",
+  "Area duduk": "Seating areas",
+  "Aktivitas di sekitar meja": "Activity around tables",
+  "M01–M25 menandai meja pada denah. Jeda dihitung untuk meja terdekat hingga 0,85 m dari tepi meja.": "M01–M25 identify tables. Stops count towards the nearest table within 0.85 m of its edge.",
+  "Di sekitar meja M05, jeda teramati pada 79,7% waktu Sabtu dan 91,4% waktu Minggu.": "Near M05, stops were visible for 79.7% of Saturday and 91.4% of Sunday.",
+  "Area aktif saat setidaknya satu jejak berhenti selama 3 detik atau lebih. Jika waktu aktif mencapai 100%, selalu ada jeda yang teramati di area itu. Jumlah kursi terisi tetap tidak diketahui.": "An area counts as active when at least one track stops for three seconds or longer. At 100%, at least one stop was always visible. This does not measure seat occupancy.",
+  "Persentase waktu dengan jeda, dari hijau muda (0%) hingga biru tua (100%) Sabtu, 7 November": "Share of time with stops from light green (0%) to dark blue (100%) on Saturday, 7 November",
+  "Persentase waktu dengan jeda, dari hijau muda (0%) hingga biru tua (100%) Minggu, 8 November": "Share of time with stops from light green (0%) to dark blue (100%) on Sunday, 8 November",
+  "Perbandingan aktivitas area duduk": "Seating activity comparison",
+  "Sabtu, 7 November · episode dan jeda antarpenggunaan": "Saturday, 7 November · Episodes and gaps between uses",
+  "Area": "Area",
+  "ID jeda": "IDs with stops",
+  "Waktu aktif": "Active time",
+  "Periode": "Periods",
+  "Median sela (dtk)": "Median gap (s)",
+  "Minggu, 8 November · episode dan jeda antarpenggunaan": "Sunday, 8 November · Episodes and gaps between uses",
+  "Semakin gelap warna biru, semakin tinggi porsi waktu aktif. Abu-abu menandai kurang dari sepuluh ID teramati. Periode menggabungkan keberadaan yang bersamaan. Sela dihitung di antara dua periode.": "Darker blue means more active time. Grey indicates fewer than ten observed IDs. Overlapping stops form one period. Gaps are measured between periods.",
+  "Duduk · 7 Nov": "Seating · 7 Nov",
+  "Apa yang berubah pada Minggu?": "What changed on Sunday?",
+  "Dibanding Sabtu, seberapa mirip pola Minggu? Tumpang tindih 100% berarti sebaran sama. Irisan mengukur seberapa banyak area yang masuk 10% teratas pada kedua hari dibanding semua area yang pernah masuk kelompok itu.": "A 100% overlap means both days had the same distribution. The top-area overlap measures the cells in the top 10% on both days as a share of all cells that ranked there at least once.",
+  "Metrik": "Metric",
+  "Tumpang tindih distribusi": "Distribution overlap",
+  "Irisan area teratas": "Top-area overlap",
+  "Geser X": "X shift",
+  "Geser Y": "Y shift",
+  "Lintasan": "Foot traffic",
+  "Geser X dan Y menunjukkan perpindahan pusat aktivitas. Nilai positif berarti ke kanan (X) atau ke bawah (Y) pada denah.": "X and Y measure the shift in the centre of activity. Positive values indicate a shift right (X) or down (Y) on the plan.",
+  "Cara membaca peta perubahan": "Reading the change maps",
+  "Merah berarti naik pada Minggu, biru turun, putih relatif tetap dan abu-abu kekurangan data. Volume membandingkan jumlah. Proporsi membandingkan bagian dari total tiap hari.": "Red means higher on Sunday, blue means lower, white means little change and grey means limited data. Volume compares totals. Share compares each cell’s proportion of the daily total.",
+  "Perubahan volume": "Change in volume",
+  "Perubahan proporsi": "Change in share",
+  "Waktu keberadaan": "Time spent",
+  "Area yang konsisten": "Consistent areas",
+  "Konsistensi lintasan": "Traffic consistency",
+  "Konsistensi waktu": "Time consistency",
+  "Tinggi berarti masuk 10% teratas pada metrik terkait, rendah berarti masuk 10% terbawah. Batas dihitung terpisah tiap hari pada wilayah dengan observasi yang cukup di kedua hari. Area rendah belum tentu kurang dimanfaatkan.": "High and low mean the top and bottom 10% for that metric. Thresholds are calculated separately for each day where both days have sufficient coverage. Low values alone do not prove underuse.",
+  "Konsistensi CSV": "Consistency CSV",
+  "Metode": "Methods",
+  "Cakupan dan batas interpretasi": "Scope and limitations",
+  "Analisis memakai ID jejak dari kamera pada 7–8 November 2026 pukul 12.00–16.00. Jika jejak terputus, orang yang sama bisa mendapat ID baru. Jumlah ID tidak dapat dipakai untuk menghitung pengunjung unik.": "The analysis uses camera track IDs from 12:00 to 16:00 on 7 and 8 November 2026. Interrupted tracks may assign new IDs to the same person. IDs cannot count unique visitors.",
+  "Pemeriksaan": "Check",
+  "Posisi tersaring": "Filtered positions",
+  "ID setelah filter": "IDs after filtering",
+  "Waktu layak dianalisis (%)": "Usable tracked time (%)",
+  "Jendela 10 detik layak": "Valid 10-second windows",
+  "Rentang <0,8 m (%)": "Range <0.8 m (%)",
+  "Uji stabilitas memakai jendela 10 detik dengan minimal 9 detik pengamatan kontinu. Rentang adalah diagonal kotak pembatas posisi. Track panjang lebih sering lolos. Uji ini terpisah dari klasifikasi kecepatan per detik.": "The stability test uses 10-second windows with at least 9 seconds of continuous observation. Range is the diagonal of the position bounding box. Long tracks are more likely to qualify. This test is separate from the per-second speed classification.",
+  "Waktu dan posisi": "Time and position",
+  "Rata-rata track aktif adalah jumlah detik observasi dibagi durasi interval. Setiap sampel menyumbang hingga 0,25 detik, dengan 0,2 detik pada akhir ID. Posisi pada tepi kalibrasi dikeluarkan dalam toleransi 2 mm. Penghalusan posisi memakai median tiga sampel. Jam analisis mengikuti interval 12.00–16.00 dengan akhir eksklusif.": "Mean active tracks equal total observed seconds divided by interval duration. Each sample contributes up to 0.25 seconds, with 0.2 seconds at the end of a track. Positions within 2 mm of calibration edges are excluded. A three-sample median smooths positions. The observation window includes 12:00 and excludes 16:00.",
+  "Untuk analisis gerak, rangkaian diputus ketika ID berganti, selang waktu melebihi 0,6 detik atau jarak melampaui nilai terbesar antara 0,8 m dan 4 m/s dikali selang waktu.": "Movement sequences break when the ID changes, the gap exceeds 0.6 seconds or distance exceeds the larger of 0.8 m and 4 m/s multiplied by the time gap.",
+  "Setiap detik memerlukan rentang sampel minimal 0,55 detik. Kecepatan dihitung dari perpindahan bersih per waktu. Nilai di atas 3,5 m/s dikeluarkan. Perubahan arah lebih dari 60° dihitung ketika kedua langkah melebihi 0,35 m.": "Each second requires a sample span of at least 0.55 seconds. Speed equals net displacement divided by elapsed time. Speeds above 3.5 m/s are excluded. Turns over 60° count when both steps exceed 0.35 m.",
+  "Zona dan transisi": "Zones and transitions",
+  "Zona berbentuk persegi panjang mengikuti denah. Bila bertumpuk, urutan pertama mendapat prioritas. Kode Z mengikuti urutan anotasi dalam koordinat referensi 680 × 460 dari kiri atas. Episode berakhir jika zona berubah atau rangkaian terputus. Transisi membutuhkan durasi minimal 1,5 detik di setiap sisi serta satu posisi minimal 0,45 m di dalam setiap persegi panjang. Aturan ini mengurangi penghitungan bolak-balik di tepi dan dapat melewatkan perpindahan singkat.": "Rectangles follow the floor plan. The first matching zone takes priority where they overlap. Z codes follow annotation order on a 680 × 460 grid starting at the top left. Episodes end when the zone changes or the track breaks. Transitions require 1.5 seconds on each side and at least one position 0.45 m inside each zone. This reduces repeated edge crossings but can miss short transitions.",
+  "Koridor dan kios": "Aisles and stalls",
+  "Setiap koridor memakai ambang dari dua hari di lokasi yang sama. Dibutuhkan minimal 30 sampel bergerak per interval dan delapan interval layak. Sinyal muncul jika kepadatan mencapai kuartil atas, median laju bergerak berada pada kuartil bawah dan porsi jeda minimal setara median. Volume episode, belokan dan perlambatan tersedia di CSV. Sampel bergerak mencakup kelas melintas dan lambat.": "Thresholds use both days for each aisle. At least 30 moving samples per interval and eight valid intervals are required. Flags combine upper-quartile density, lower-quartile median speed and a stop share at or above the median. CSV files include episodes, turns and slowdowns. Moving samples include passing and slow movement.",
+  "Lebar pengamatan di depan kios adalah 1,5 m di Beon3, 3,5 m di Foodwave dan 2 m di MOOI. Titik yang berada di dua area mengikuti garis terdekat. Melambat berarti turun minimal 40% dari laju awal minimal 0,65 m/s. Mendekat berarti jarak ke garis berkurang minimal 0,5 m dari awal episode. Jeda berarti episode beririsan dengan perilaku berhenti.": "Observation strips extend 1.5 m from stalls at Beon3, 3.5 m at Foodwave and 2 m at MOOI. Overlapping points use the nearest line. Slowing requires a drop of at least 40% from an initial speed of 0.65 m/s or more. Approaching requires a reduction of at least 0.5 m from the starting distance. Stops overlap a stationary or short-stop period.",
+  "Nomor dan blok kios mengikuti denah. Ukuran area dan panjang fasad tidak seragam.": "Stall numbers and groups follow the plan. Group areas and frontage lengths vary.",
+  "Perbandingan spasial": "Spatial comparison",
+  "Peta memakai grid dan penghalusan yang sama dengan galeri. Sel dengan kurang dari dua ID setelah penghalusan pada salah satu hari ditandai abu-abu. Batas warna memakai persentil ke-99 dari besar selisih. Peta relatif membagi setiap sel dengan total hari itu sebelum menghitung beda dalam poin persentase.": "The maps use the gallery grid and smoothing. Grey marks cells with fewer than two IDs after smoothing on either day. The colour limit uses the 99th percentile of absolute differences. Relative maps divide each cell by the daily total before measuring the percentage-point change.",
+  "Tumpang tindih distribusi adalah jumlah nilai terkecil antara dua proporsi per sel. Area teratas memakai 10% nilai tertinggi pada wilayah yang cukup teramati. Irisan dibagi gabungan kedua area. Pergeseran pusat tertimbang bernilai positif ke kanan dan ke bawah. Perubahan kecil terhadap galat kalibrasi perlu ditafsirkan dengan hati-hati.": "Distribution overlap sums the smaller of each cell’s two shares. Top areas use the highest 10% of values within shared coverage. Overlap divides the intersection by the union. Positive weighted centre shifts point right or down. Treat shifts close to the calibration error with caution.",
+  "Anotasi": "Annotations",
+  "Audit Sabtu": "Saturday audit",
+  "Audit Minggu": "Sunday audit",
+  "Kamera 1 mencakup sekitar 758 m² dan kamera 2 sekitar 566 m². Area ungu seluas 516 m² terlihat oleh keduanya. Jika dihitung sekali, luas gabungannya sekitar 809 m².": "Camera 1 covers about 758 m² and camera 2 about 566 m². Both see the 516 m² purple area. Counting it once gives about 809 m² of combined coverage.",
+  "Perkiraan area lantai yang terlihat oleh kamera di Foodwave": "Estimated camera coverage at Foodwave",
+  "Gunakan hasil per blok sebagai eksplorasi. Posisi pada denah Foodwave masih perkiraan. Jam kedua kamera di video gabungan bisa berbeda. Semua interval memakai waktu analisis asli.": "Treat stall results as exploratory. Foodwave positions are approximate. Camera clocks may differ in the combined footage. Intervals follow the original analysis timeline.",
+  "Koridor · Foodwave": "Aisles · Foodwave",
+  "Lorong barat (Z2) pada Minggu, 8 November memiliki 4 kotak merah dari 16 interval dengan data cukup. Laju di tabel adalah median kecepatan dari interval merah.": "The west aisle (Z2) had four red cells out of 16 valid intervals on Sunday, 8 November. Speed is the median for flagged intervals.",
+  "Empat area merupakan perkiraan dari denah dan posisi tempat duduk yang terlihat pada kamera. Batas ini belum diverifikasi di lapangan.": "These four areas are estimates based on the floor plan and seating visible on camera. Their boundaries have not been verified on site.",
+  "Kamera 1 mencakup sekitar 173 m² di sisi barat dan kamera 2 sekitar 172 m² di sisi timur. Totalnya sekitar 346 m². Blok kios 6–9 berada di luar cakupan deteksi.": "Camera 1 covers about 173 m² in the west and camera 2 about 172 m² in the east. Total coverage is approximately 346 m². Stall groups 6–9 are outside detection coverage.",
+  "Perkiraan area lantai yang terlihat oleh kamera di MOOI": "Estimated camera coverage at MOOI",
+  "Dua sisi MOOI": "The two sides of MOOI",
+  "Agregat kedua hari sama setelah pembulatan, sekitar 40,6% di kiri dan 59,4% di kanan. Tabel menunjukkan perubahan per jam dengan pembagian denah pada x = 29 m, terpisah dari pembagian zona di atas.": "The rounded shares were the same on both days, about 40.6% on the left and 59.4% on the right. The table shows hourly changes using a split at x = 29 m, separate from the zones above.",
+  "Kiri Sabtu": "Saturday left",
+  "Kanan Sabtu": "Saturday right",
+  "Kiri Minggu": "Sunday left",
+  "Kanan Minggu": "Sunday right",
+  "Koridor · MOOI": "Aisles · MOOI",
+  "Akses timur (Z1) pada Minggu, 8 November memiliki 4 kotak merah dari 16 interval dengan data cukup. Laju di tabel adalah median kecepatan dari interval merah.": "The east access (Z1) had four red cells out of 16 valid intervals on Sunday, 8 November. Speed is the median for flagged intervals.",
+  "Bandingkan hanya blok 1–5. Blok 6–9 (T14–26 dan Minuman) berada di luar cakupan deteksi. Angka nol maupun beberapa jejak di area Minuman tidak menunjukkan seberapa ramai area itu.": "Compare groups 1–5 only. Groups 6–9 (T14–26 and Drinks) are outside detection coverage. Zeros and occasional detections around Drinks do not indicate actual activity.",
+  "Minuman": "Drinks",
+  "Tujuh kelompok area duduk mengikuti label pada denah. Satu kelompok dapat memuat beberapa meja.": "The seven seating groups follow the floor plan. One group can include several tables.",
+  "Bahasa": "Language",
+  "Buka sidebar": "Open sidebar",
+  "Kembali ke navigasi": "Back to navigation",
+  "Visualisasi": "Visualizations",
+  "Isi ringkasan": "Overview sections",
+  "Isi laporan": "Report sections",
+  "Video heatmap": "Heatmap videos",
+  "Jalur": "Routes",
+  "Video gabungan": "Combined video",
+  "15 menit": "15 min",
+  "Kumulatif": "Cumulative",
+  "Jaringan pergerakan": "Movement network",
+  "Rute pergerakan": "Individual routes",
+  "Per rute": "By route",
+  "Arus pergerakan": "Movement flow",
+  "Rentang <1,2 m (%)": "Range <1.2 m (%)",
+  "7–8 November 2026 · 12.00–16.00 · 2 kamera": "7–8 November 2026 · 12:00–16:00 · 2 cameras"
+}
+
+let lang='en'
+try{if(localStorage.getItem('usee.language')==='id')lang='id'}catch{}
+function tr(s){
+ if(lang==='id')return s
+ if(Object.hasOwn(english,s))return english[s]
+ if(s.endsWith(' · 8 Nov'))return tr(s.slice(0,-5)+'7 Nov').replace('7 Nov','8 Nov')
+ if(s.includes(' · '))return s.split(' · ').map(tr).join(' · ')
+ const nums=s.match(/\d+,\d+%/g)?.map(n=>n.replace(',','.'))
+ if(nums?.length===2){
+  const [x,y]=nums
+  if(s.startsWith('Zona mencakup'))return 'Zones accounted for '+x+' of valid tracked time on Saturday and '+y+' on Sunday.'
+  if(s.startsWith('Sebaran lintasan'))return 'Travel directions had a similarity score of '+x+'. Of all segments in the ten simulated routes for each day, '+y+' appeared on both days. Route selection can amplify small differences between days.'
+ }
+ return s.replace(/ transisi$/,' transitions').replace(/ dtk$/,' s').replace(/(\d)\.(?=\d{3}\b)/g,'$1#').replace(/(\d),(?=\d)/g,'$1.').replace(/(\d)#/g,'$1,')
+}
+function collectLabels(root){
+ const labels=[]
+ for(const el of [root,...root.querySelectorAll('*')]){
+  for(const key of ['title','alt','aria-label','data-label']){
+   const value=el.getAttribute(key)
+   if(value)labels.push(()=>el.setAttribute(key,tr(value)))
+  }
+  for(const node of el.childNodes){
+   if(node.nodeType!==3||!node.data.trim())continue
+   const value=node.data
+   labels.push(()=>node.data=value.replace(value.trim(),()=>tr(value.trim())))
+  }
+ }
+ return ()=>labels.forEach(update=>update())
+}
+function localizeReport(root){
+ if(lang==='id')return
+ collectLabels(root)()
+ for(const img of root.querySelectorAll('img')){
+  const src='en/'+img.getAttribute('src').replace(/^\.\//,'')
+  img.setAttribute('src',src)
+  const link=img.closest('a[href$=".webp"]')
+  if(link)link.setAttribute('href',src)
+ }
+}
+function galleryAsset(d){
+ const src=path(d)
+ return lang==='en'&&((tab===2&&src.endsWith('.webp'))||(tab===0&&a===0&&b===16))?src.replace('./','./en/'):src
+}
+const chromeLabels=[collectLabels($('#shell')),collectLabels($('#zoom'))]
+function applyLanguage(){
+ document.documentElement.lang=lang
+ chromeLabels.forEach(update=>update())
+ all('[data-lang]').forEach(el=>press(el,el.dataset.lang===lang))
+}
+all('[data-lang]').forEach(el=>el.onclick=()=>{
+ if(lang===el.dataset.lang)return
+ lang=el.dataset.lang
+ try{localStorage.setItem('usee.language',lang)}catch{}
+ applyLanguage()
+ if(page!=='gallery'&&active)history.replaceState(null,'','#'+page+'/'+(page==='home'?'':site+'/')+active)
+ current=''
+ navigate()
+ focusMode(document.body.classList.contains('focus'))
+})
+applyLanguage()
+
 const youtube={"beon3": ["exasQ9Gp8_I", "hWgY5PxWqNg"], "foodwave": ["KOtPx5uUJo4", "zjrGpYtk4og"], "mooi": ["IaXf5snIYPQ", "7qS3cak8hTg"]}
 const views=[
 [['Foot traffic','foot-traffic'],['Time spent','time-spent']],
@@ -411,7 +809,7 @@ function setRail(open){
  $('#workspace').inert=small.matches&&open
  const panel=$('#panel')
  panel.setAttribute('aria-expanded',String(small.matches?open:!collapsed))
- panel.title=small.matches?'Tutup menu':collapsed?'Buka sidebar':'Lipat sidebar'
+ panel.title=tr(small.matches?'Tutup menu':collapsed?'Buka sidebar':'Lipat sidebar')
  panel.setAttribute('aria-label',panel.title)
  panel.innerHTML=icon(small.matches?'X':'PanelLeft')
  $('#openRail').setAttribute('aria-expanded',String(small.matches&&open))
@@ -435,11 +833,10 @@ function focusMode(on){
  document.body.classList.toggle('focus',on)
  const el=$('#focus')
  el.innerHTML=icon(on?'Minimize2':'Maximize2')
- el.title=on?'Kembali ke navigasi':'Perluas tampilan'
+ el.title=tr(on?'Kembali ke navigasi':'Perluas tampilan')
  el.setAttribute('aria-label',el.title)
 }
 $('#focus').onclick=()=>focusMode(!document.body.classList.contains('focus'))
-$('#help').onclick=()=>{closeRail();$('#details').showModal()}
 $('#print').onclick=()=>window.print()
 function stopVideos(container,dispose=false){
  container.querySelectorAll('video').forEach(v=>{
@@ -476,7 +873,7 @@ function gallerySidebar(){
  $('#topics').replaceChildren(...media.map(([id,label,glyph],i)=>{
   const btn=document.createElement('button')
   btn.innerHTML=icon(glyph)
-  btn.append(label)
+  btn.append(tr(label))
   if(views[i].length===1){
    btn.dataset.key=id
    btn.onclick=()=>go('gallery',site,id)
@@ -486,7 +883,7 @@ function gallerySidebar(){
   list.className='subnav'
   list.id='choices-'+id
   list.setAttribute('role','group')
-  list.setAttribute('aria-label',label)
+  list.setAttribute('aria-label',tr(label))
   btn.dataset.group=id
   btn.setAttribute('aria-controls',list.id)
   btn.insertAdjacentHTML('beforeend',icon('ChevronDown'))
@@ -496,7 +893,7 @@ function gallerySidebar(){
   }
   views[i].forEach(([name],j)=>{
    const item=document.createElement('button')
-   item.textContent=name
+   item.textContent=tr(name)
    item.dataset.key=galleryKey(i,j)
    item.onclick=()=>go('gallery',site,item.dataset.key)
    list.append(item)
@@ -533,7 +930,11 @@ function go(p,s=site,key=''){
 }
 function loadReport(key){
  const src=$('#content-'+key)
- article.replaceChildren(src.content.cloneNode(true))
+ const content=src.content.cloneNode(true)
+ if(lang==='en'){
+  for(const section of content.children)localizeReport(section)
+ }
+ article.replaceChildren(content)
  article.querySelectorAll('a[download]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon('Download')))
  article.querySelectorAll('summary').forEach(el=>el.insertAdjacentHTML('afterbegin',icon('ChevronRight')))
  article.querySelectorAll('.go').forEach(el=>el.insertAdjacentHTML('beforeend',icon('ArrowRight')))
@@ -548,7 +949,7 @@ function loadReport(key){
    const link=document.createElement('a')
    link.href='#report/'+slug+'/waktu'
    link.className='toReport'
-   link.title='Laporan '+sites[slug]
+   link.title=tr('Laporan')+' '+sites[slug]
    link.append(sites[slug]);link.insertAdjacentHTML('beforeend',icon('ChevronRight'))
    cell.replaceChildren(link)
   })
@@ -576,7 +977,7 @@ function navigate(){
  $('#top').hidden=true
  all('#pages button').forEach(el=>mark(el,el.dataset.page===page))
  all('[data-site]').forEach(el=>press(el,el.dataset.site===site))
- $('#context').textContent=gallery?'Visualisasi':page==='home'?'Isi ringkasan':'Isi laporan'
+ $('#context').textContent=tr(gallery?'Visualisasi':page==='home'?'Isi ringkasan':'Isi laporan')
  if(gallery){
   tab=Math.max(0,media.findIndex(v=>v[0]===target))
   const index=Number(variant)-1
@@ -593,7 +994,6 @@ function navigate(){
    spy()
   }
  }
- document.title=pages[page]+(page==='home'?'':' · '+sites[site])+' · USEE'
  current=next
 }
 all('#pages button').forEach(el=>el.onclick=()=>go(el.dataset.page))
@@ -621,25 +1021,25 @@ function controls(){
 function render(){
  press($('#d1'),day===1&&!compare);press($('#d2'),day===2&&!compare);press($('#compare'),compare)
  const heading=$('#mediaTitle')
- heading.textContent=media[tab][1]
+ heading.textContent=tr(media[tab][1])
  if(views[tab].length>1){
   const detail=document.createElement('span')
-  detail.textContent=views[tab][choice[tab]][0]
+  detail.textContent=tr(views[tab][choice[tab]][0])
   heading.append(' ',detail)
  }
  $('footer').hidden=tab!==0;controls()
  canvas.classList.toggle('compare',compare)
  stopVideos(canvas,true);canvas.replaceChildren()
  const embedded=tab===3&&youtube
- $('#save').href=path(day);$('#save').hidden=compare||!!embedded
+ $('#save').href=galleryAsset(day);$('#save').hidden=compare||!!embedded
  for(const d of compare?[1,2]:[day]){
-  const src=path(d),fig=document.createElement('figure')
-  const title=sites[site]+' · '+(6+d)+' Nov · '+views[tab][choice[tab]][0]
+  const src=galleryAsset(d),fig=document.createElement('figure')
+  const title=sites[site]+' · '+(6+d)+' Nov · '+tr(views[tab][choice[tab]][0])
   if(compare){
    const cap=document.createElement('figcaption')
-   cap.textContent=(d===1?'Sabtu, 7':'Minggu, 8')+' November'
+   cap.textContent=tr((d===1?'Sabtu, 7':'Minggu, 8')+' November')
    const link=$('#save').cloneNode(true);link.removeAttribute('id');link.hidden=false;link.href=src
-   link.className='square';link.innerHTML=icon('Download');link.title='Unduh '+title;link.setAttribute('aria-label',link.title)
+   link.className='square';link.innerHTML=icon('Download');link.title=tr('Unduh')+' '+title;link.setAttribute('aria-label',link.title)
    if(!embedded)cap.append(link)
    fig.append(cap)
   }
