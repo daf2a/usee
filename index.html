@@ -58,6 +58,7 @@ header{height:58px}
 .days button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #1a372a24;color:var(--ink);font-weight:620}
 .days button:hover{color:var(--accent)}
 .days svg,.outline svg,#paperTools svg{width:16px;height:16px}
+#paperTools{gap:16px;white-space:nowrap}
 #paperTools>span{gap:8px;color:var(--dim);font-size:13px}
 #gallery{min-height:0;flex:1;display:flex;flex-direction:column}
 .bar{height:52px;gap:16px}
@@ -152,6 +153,9 @@ body.focus #rail,body.focus header{display:none}
  header{gap:8px}
  .sites{gap:14px;font-size:13px}
  .days button span,.outline span{display:none}
+ #paperTools{gap:8px}
+ #reportPdf::after{content:"PDF"}
+
  .days button{font-size:12px;padding:0 7px}
  .days{gap:1px;padding:2px}
  .outline{padding:0 9px}
@@ -169,6 +173,7 @@ body.focus #rail,body.focus header{display:none}
  td,th{padding:10px}
  #paperTools>span{font-size:12px}
 }
+@media(max-width:380px){#reportPdf::after{display:none}}
 @media(max-width:450px){header{height:auto;flex-wrap:wrap;row-gap:0;padding-block:5px}.sites{height:42px;flex:1;justify-content:space-evenly}#gallery .bar{height:52px}.days{margin:3px auto 2px;width:100%}.days button{flex:1}.days button span{display:inline}.days button{min-height:27px}#paperTools>span{display:none}.bar h1{font-size:14px} #gallery .bar{gap:5px}#allSites{flex:1}}
 #topics{grid-template-columns:minmax(0,1fr)}
 #topics [data-group] svg:last-child{margin-left:auto;width:14px;height:14px;transform:rotate(-90deg)}
@@ -314,7 +319,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 <div class="sites" aria-label="Lokasi" role="group"><button data-site="beon3">Beon3</button><button data-site="foodwave">Foodwave</button><button data-site="mooi">MOOI</button></div>
 <span id="allSites"><svg aria-hidden="true"><use href="#iMapPin"/></svg>Semua lokasi</span>
 <div class="days" role="group" aria-label="Tanggal"><button id="d1">7 Nov</button><button id="d2">8 Nov</button><button id="compare" title="Bandingkan kedua hari" aria-label="Bandingkan kedua hari"><svg aria-hidden="true"><use href="#iColumns2"/></svg><span>Bandingkan</span></button></div>
-<div id="paperTools"><span><svg aria-hidden="true"><use href="#iCalendarDays"/></svg>7–8 Nov 2026</span></div>
+<div id="paperTools"><span><svg aria-hidden="true"><use href="#iCalendarDays"/></svg>7–8 Nov 2026</span><a id="reportPdf" class="outline" href="reports/usee-report-en.pdf" download title="Unduh laporan lengkap (PDF)" aria-label="Unduh laporan lengkap (PDF)"><svg aria-hidden="true"><use href="#iDownload"/></svg><span>Unduh PDF</span></a></div>
 </header>
 <main id="gallery" aria-label="Galeri">
 <div class="bar">
@@ -724,7 +729,9 @@ const english={
   "Rata-rata jejak aktif dan jam puncak": "Mean active tracks and peak times",
   "Setiap ID dihitung sekali per lokasi per hari, pukul 12.00–16.00, jika terdeteksi di area analisis. Satu orang bisa mendapat beberapa ID, sehingga jumlah pengunjung unik tidak dapat dipastikan.": "Each track ID seen in the study area between 12:00 and 16:00 counts once per site per day. One person can receive several IDs, so the number of unique visitors is unknown.",
   "Kamera 1": "Camera 1",
-  "Kamera 2": "Camera 2"
+  "Kamera 2": "Camera 2",
+  "Unduh laporan lengkap (PDF)": "Download full report (PDF)",
+  "Unduh PDF": "Download PDF"
 }
 
 let lang='en'
@@ -783,6 +790,7 @@ function galleryAsset(d){
 const chromeLabels=[collectLabels($('#shell')),collectLabels($('#zoom'))]
 function applyLanguage(){
  document.documentElement.lang=lang
+ $('#reportPdf').href='reports/usee-report-'+lang+'.pdf'
  chromeLabels.forEach(update=>update())
  all('[data-lang]').forEach(el=>press(el,el.dataset.lang===lang))
 }
