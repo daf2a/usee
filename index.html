@@ -745,19 +745,27 @@ function collectLabels(root){
  }
  return ()=>labels.forEach(update=>update())
 }
+function localizedAsset(src){
+ return lang==='en'?'en/'+src.replace(/^\.\//,''):src
+}
 function localizeReport(root){
- if(lang==='id')return
- collectLabels(root)()
- for(const img of root.querySelectorAll('img')){
-  const src='en/'+img.getAttribute('src').replace(/^\.\//,'')
-  img.setAttribute('src',src)
-  const link=img.closest('a[href$=".webp"]')
-  if(link)link.setAttribute('href',src)
+ if(lang==='en'){
+  collectLabels(root)()
+  for(const img of root.querySelectorAll('img')){
+   const src=localizedAsset(img.getAttribute('src'))
+   img.setAttribute('src',src)
+   const link=img.closest('a[href$=".webp"]')
+   if(link)link.setAttribute('href',src)
+  }
+ }
+ for(const video of root.querySelectorAll('video')){
+  const original=video.getAttribute('src')
+  video.poster=localizedAsset(video.getAttribute('poster'))
+  setVideoSource(video,original,localizedAsset(original))
  }
 }
 function galleryAsset(d){
- const src=path(d)
- return lang==='en'&&((tab===2&&src.endsWith('.webp'))||(tab===0&&a===0&&b===16))?src.replace('./','./en/'):src
+ return tab===3?path(d):localizedAsset(path(d))
 }
 const chromeLabels=[collectLabels($('#shell')),collectLabels($('#zoom'))]
 function applyLanguage(){
@@ -779,8 +787,8 @@ applyLanguage()
 
 const youtube={"beon3": ["exasQ9Gp8_I", "hWgY5PxWqNg"], "foodwave": ["KOtPx5uUJo4", "zjrGpYtk4og"], "mooi": ["IaXf5snIYPQ", "7qS3cak8hTg"]}
 const views=[
-[['Foot traffic','foot-traffic'],['Time spent','time-spent']],
-[['Foot traffic · 15 menit','traffic-dynamic'],['Foot traffic · Kumulatif','traffic-cumulative'],['Time spent · 15 menit','time-spent-dynamic'],['Time spent · Kumulatif','time-spent-cumulative']],
+[['Lintasan','foot-traffic'],['Waktu keberadaan','time-spent']],
+[['Lintasan · 15 menit','traffic-dynamic'],['Lintasan · Kumulatif','traffic-cumulative'],['Waktu keberadaan · 15 menit','time-spent-dynamic'],['Waktu keberadaan · Kumulatif','time-spent-cumulative']],
 [['Jalur dominan','summary/dominant-paths.webp'],['Jaringan pergerakan','summary/movement-network.webp'],['Rute pergerakan','summary/individual-routes.webp'],['Video · Jalur dominan','videos/v1-dominant-routes.mp4'],['Video · Per rute','videos/v2-route-exploration.mp4'],['Video · Arus pergerakan','videos/v3-movement-flow.mp4'],['Video · Gerak dan jeda','videos/v4-spatial-interaction.mp4']],
 [['Video gabungan','youtube']]]
 let site='beon3',day=1,tab=0,compare=false,a=0,b=16,choice=[0,0,0,0]
@@ -838,9 +846,20 @@ function focusMode(on){
 }
 $('#focus').onclick=()=>focusMode(!document.body.classList.contains('focus'))
 $('#print').onclick=()=>window.print()
+function setVideoSource(video,key,src){
+ video.dataset.mediaKey=key
+ const position=mediaTimes.get(key)
+ if(position){
+  video.preload='metadata'
+  video.onloadedmetadata=()=>{
+   if(position<video.duration)video.currentTime=position
+  }
+ }
+ video.src=src
+}
 function stopVideos(container,dispose=false){
  container.querySelectorAll('video').forEach(v=>{
-  if(container===canvas&&v.currentTime>0)mediaTimes.set(v.src,v.currentTime)
+  if(v.readyState>0&&v.dataset.mediaKey)mediaTimes.set(v.dataset.mediaKey,v.ended?0:v.currentTime)
   v.pause()
   if(dispose){v.removeAttribute('src');v.load()}
  })
@@ -1049,7 +1068,7 @@ function render(){
    player.allowFullscreen=true
    player.allow='encrypted-media; picture-in-picture'
    player.referrerPolicy='strict-origin-when-cross-origin'
-   player.src=src
+   player.src=src+'?hl='+lang
    fig.append(player)
   }else if(src.endsWith('.webp')){
    const link=document.createElement('a'),img=new Image()
@@ -1058,8 +1077,7 @@ function render(){
    link.append(img);fig.append(link)
   }else{
    const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.setAttribute('aria-label',title)
-   v.onloadedmetadata=()=>{const t=mediaTimes.get(v.src);if(t&&t<v.duration)v.currentTime=t}
-   v.src=src;fig.append(v)
+   setVideoSource(v,path(d),src);fig.append(v)
   }
   canvas.append(fig)
  }
